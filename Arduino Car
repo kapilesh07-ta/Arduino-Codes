@@ -1,0 +1,83 @@
+// ----- L298N Motor Driver Pins -----
+int enA = 5;
+int in1 = 8;
+int in2 = 9;
+int enB = 6;
+int in3 = 10;
+int in4 = 11;
+
+char bt; // Bluetooth received character
+
+void setup() {
+  Serial.begin(9600); // Bluetooth at 9600 baud rate
+
+  // Set motor pins as outputs
+  pinMode(enA, OUTPUT);
+  pinMode(in1, OUTPUT);
+  pinMode(in2, OUTPUT);
+  pinMode(enB, OUTPUT);
+  pinMode(in3, OUTPUT);
+  pinMode(in4, OUTPUT);
+
+  // Start with motors stopped
+  stopMotors();
+}
+
+void loop() {
+  if (Serial.available()) {
+    bt = Serial.read();
+    Serial.println(bt);
+
+    if (bt == 'F') moveForward();
+    else if (bt == 'B') moveBackward();
+    else if (bt == 'L') turnLeft();
+    else if (bt == 'R') turnRight();
+    else if (bt == 'S') stopMotors();
+  }
+}
+
+void moveForward() {
+  // Both motors forward
+  digitalWrite(in1, HIGH);
+  digitalWrite(in2, LOW);
+  digitalWrite(in3, HIGH);
+  digitalWrite(in4, LOW);
+  analogWrite(enA, 200);
+  analogWrite(enB, 200);
+}
+
+void moveBackward() {
+  // Both motors backward
+  digitalWrite(in1, LOW);
+  digitalWrite(in2, HIGH);
+  digitalWrite(in3, LOW);
+  digitalWrite(in4, HIGH);
+  analogWrite(enA, 200);
+  analogWrite(enB, 200);
+}
+
+void turnLeft() {
+  // Left motor backward, right forward
+  digitalWrite(in1, LOW);
+  digitalWrite(in2, HIGH);
+  digitalWrite(in3, HIGH);
+  digitalWrite(in4, LOW);
+  analogWrite(enA, 200);
+  analogWrite(enB, 200);
+}
+
+void turnRight() {
+  // Right motor backward, left forward
+  digitalWrite(in1, HIGH);
+  digitalWrite(in2, LOW);
+  digitalWrite(in3, LOW);
+  digitalWrite(in4, HIGH);
+  analogWrite(enA, 200);
+  analogWrite(enB, 200);
+}
+
+void stopMotors() {
+  // Stop all motion
+  analogWrite(enA, 0);
+  analogWrite(enB, 0);
+}
